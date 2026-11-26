@@ -4,13 +4,14 @@ Official Visual Studio Code support for **FSCSS (Figured Shorthand Cascading Sty
 
 This extension brings a powerful developer experience for writing `.fscss` with syntax highlighting, advanced snippets, and compilation support.
 
-## installing in [Acode](./Acode) 
+---
 
-1. Download `fscss-acode-plugin.zip` from **[here fg.fscss-acode-plugin.zip](https://github.com/Figsh/fscss-vscode-extension/raw/refs/heads/main/Acode/fg.fscss-acode-plugin.zip)**.
-2. Open **Acode** and go to **Settings → Plugins** (or the **Extensions** tab).
-3. Tap **`+` → LOCAL**, select `fg.fscss-acode-plugin.zip`, and wait for it to finish installing, reload the app.
-4. Open any `.fscss` or `.xfscss` file—FSCSS syntax highlighting will activate automatically (or choose **FSCSS** from the syntax mode selector).
- 
+## Acode (Mobile) Support
+
+Want to write FSCSS on Android in **Acode**? Check out the dedicated Acode plugin:
+
+- **Repository & Releases:** [github.com/Figsh/fscss-acode-plugin](https://github.com/Figsh/fscss-acode-plugin)
+- **Quick Install:** Download `fscss-acode-plugin.zip` from the [Acode plugin releases](https://github.com/Figsh/fscss-acode-plugin/releases), then in Acode go to **Settings → Plugins → `+` → LOCAL** and select the `.zip` file.
 
 ---
 

@@ -1,7 +1,7 @@
 # FSCSS Support for Acode 
 ## Installing in Acode
 
-1. Download `fscss-acode-plugin.zip` from [fg.fscss-acode-plugin.zip](https://github.com/Figsh/fscss-vscode-extension/acode/fg.fscss-acode-plugin.zip).
+1. Download `fscss-acode-plugin.zip` from [here fg.fscss-acode-plugin.zip](https://github.com/Figsh/fscss-vscode-extension/raw/refs/heads/main/Acode/fg.fscss-acode-plugin.zip).
 2. Open **Acode** and go to **Settings → Plugins** (or the **Extensions** tab).
 3. Tap **`+` → LOCAL**, select `fg.fscss-acode-plugin.zip`, and wait for it to finish installing, reload the app.
 4. Open any `.fscss` or `.xfscss` file—FSCSS syntax highlighting will activate automatically (or choose **FSCSS** from the syntax mode selector).

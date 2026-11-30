@@ -52,8 +52,8 @@
   "FSCSS Define Function": {
     "prefix": "def",
     "body": [
-      "@define ${1:name}(${2:args}){",
-      "  ${3}",
+      "@define ${1:name}(${2:param}: ${3:default}){",
+      "  ${4:property}: @use(${2});",
       "}"
     ],
     "description": "Define a reusable FSCSS function block (@define)"
@@ -224,7 +224,7 @@
   "FSCSS Keyframe (single selector)": {
     "prefix": "key",
     "body": [
-      "\\$(@keyframes ${1:name}, ${2:.selector} &[${3:3s linear infinite}]){",
+      "\\$(@keyframes ${1:name}, ${2:.selector}, &[${3:3s linear infinite}]){",
       "  from{",
       "    ${4}",
       "  }",
@@ -239,7 +239,7 @@
   "FSCSS Keyframe (multi-selector)": {
     "prefix": "keym",
     "body": [
-      "\\$(@keyframes ${1:name}, ${2:.sel-a}, ${3:.sel-b} &[${4:3s ease-in infinite alternate}]){",
+      "\\$(@keyframes ${1:name}, ${2:.sel-a}, ${3:.sel-b}, &[${4:3s ease-in infinite alternate}]){",
       "  from{",
       "    ${5}",
       "  }",
@@ -320,9 +320,9 @@
   "FSCSS String Extract": {
     "prefix": "ext",
     "body": [
-      "@ext(${1:variable}, ${2:start}, ${3:length})"
+      "@ext(${1:start},${2:length}: ${3:name})"
     ],
-    "description": "Extract a substring from an FSCSS variable"
+    "description": "Slice a string and store it; read back with @ext.name"
   },
 
 

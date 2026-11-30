@@ -2,29 +2,48 @@
   "name": "fscss",
   "displayName": "FSCSS Support",
   "publisher": "figsh",
-  "description": "Syntax highlighting and tools for FSCSS",
-  "version": "1.1.6",
+  "description": "FSCSS syntax highlighting, autocomplete, snippets, diagnostics, hover docs and go-to-definition",
+  "version": "1.2.0",
   "engines": {
     "vscode": "^1.80.0"
   },
-  "icon": "icons/fscss-logo.png", 
-  "categories": ["Programming Languages", "Snippets"],
+  "icon": "icons/fscss-logo.png",
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
   "repository": {
-  "type": "git",
-  "url": "https://github.com/Figsh/fscss-vscode-extension"
-},
-  "homepage": "https://fscss.devtem.org", 
-  "keywords": ["fscss", "css", "preprocessor", "syntax", "xfscss", "figsh"],
-  "license": "MIT", 
+    "type": "git",
+    "url": "https://github.com/Figsh/fscss-vscode-extension"
+  },
+  "homepage": "https://fscss.devtem.org",
+  "keywords": [
+    "fscss",
+    "css",
+    "preprocessor",
+    "syntax",
+    "xfscss",
+    "figsh",
+    "snippets",
+    "autocomplete",
+    "lint"
+  ],
+  "license": "MIT",
   "bugs": {
-     "url": "https://github.com/Figsh/fscss-vscode-extension/issues"
-  }, 
-   "contributes": {
+    "url": "https://github.com/Figsh/fscss-vscode-extension/issues"
+  },
+  "contributes": {
     "languages": [
       {
         "id": "fscss",
-        "aliases": ["FSCSS", "fscss"],
-        "extensions": [".fscss", ".xfscss"],
+        "aliases": [
+          "FSCSS",
+          "fscss"
+        ],
+        "extensions": [
+          ".fscss",
+          ".xfscss"
+        ],
         "configuration": "./language-configuration.json",
         "icon": {
           "light": "icons/fscss-icon.png",
@@ -37,14 +56,48 @@
         "language": "fscss",
         "path": "./snippets/fscss.json"
       }
-    ], 
+    ],
     "grammars": [
       {
         "language": "fscss",
         "scopeName": "source.fscss",
         "path": "./syntaxes/fscss.tmLanguage.json"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "fscss.compile",
+        "title": "FSCSS: Compile and Show Result"
+      },
+      {
+        "command": "fscss.check",
+        "title": "FSCSS: Check File"
+      }
+    ],
+    "configuration": {
+      "title": "FSCSS",
+      "properties": {
+        "fscss.diagnostics.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show FSCSS checks (unclosed backticks/brackets, @use mistakes, undefined references) in the editor."
+        },
+        "fscss.compileOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run the fscss CLI when an .fscss/.xfscss file is saved."
+        }
+      }
+    }
   },
-  "main": "./extension.js"
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:fscss"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Compiling runs the fscss CLI, so compile commands and compile-on-save are disabled in untrusted workspaces."
+    }
+  }
 }

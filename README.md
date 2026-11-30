@@ -112,27 +112,58 @@ Trigger| Description
 
 ---
 
+## IntelliSense (v1.2+)
+
+**Autocomplete**
+
+- `@` at-rules with signatures and docs, plus calls to `@define` blocks in your file (parameters become tab stops)
+- Names after `@arr.`, `@fun.` and `@event.`, and `$variables` declared in the file
+- Array methods after `@arr.name!.`
+- Built-in functions (`num`, `count`, `length`, `copy`, `rpt`, `exec`, `inline`, `pattern`, `mx`, `mxs`, `ratio-fit`)
+- 1.2.5+ property shorthands (`px`, `stack`, `rounded`, `bg`, ...) with their expansions, CSS colors and values
+
+**Hover docs**: hover any FSCSS keyword, function, shorthand or array method. Symbols from your file show their own definition.
+
+**Go to Definition (F12)** for `@define` calls, `$variables`, `@arr.` / `@fun.` / `@event.` references and `str()` labels.
+
+**Signature help** while typing arguments of `@define` calls and FSCSS functions.
+
+**Outline / Go to Symbol (Ctrl+Shift+O)** lists defines, arrays, funs, events, variables and `str()` blocks.
+
+**Diagnostics** (Problems panel):
+
+- Unclosed backticks, brackets and braces
+- `@define` parameters read without `@use(param)` (with a Quick Fix)
+- Undefined `@arr.`, `@fun.`, `@event.`, `$var!` and `@define` calls (skipped in files that use `@import`)
+- Unknown or chained array methods, empty `@import()`
+
+Turn diagnostics off with `fscss.diagnostics.enable`.
+
+---
+
 ## FSCSS Compilation
 
 **Compile FSCSS directly inside VS Code.**
 
 Command:
 
-`FSCSS: Compile`
+`FSCSS: Compile and Show Result`
 
 **This will:**
 
-1. Read the current `.fscss` file
-2. Run the FSCSS compiler
-3. Output CSS
+1. Save the current `.fscss` / `.xfscss` file
+2. Run the `fscss` CLI
+3. Show the generated CSS beside your editor
 
 ---
 
 ##  Auto Compile on Save
 
-When you save a `.fscss` file:
+When you save a `.fscss` or `.xfscss` file, the extension runs the `fscss` CLI and writes the result next to it:
 
-style.fscss → style.css
+style.fscss → style.fscss.css
+
+Turn this off with the `fscss.compileOnSave` setting. Compiling is disabled in untrusted workspaces.
 
 Perfect for real-time development.
 
@@ -185,8 +216,10 @@ Output CSS
 
 ## 🛠 Commands
 
-Command| Description
-"FSCSS: Compile"| Compile current file
+Command | Description
+--- | ---
+FSCSS: Compile and Show Result | Compile the current file and preview the CSS
+FSCSS: Check File | Refresh diagnostics and open the Problems panel
 
 ---
 
@@ -202,11 +235,10 @@ https://fscss.devtem.org
 
 Planned improvements:
 
-- IntelliSense (auto-complete FSCSS methods)
-- Error diagnostics
+- Go to definition across `@import`ed files
 - Live preview
 - Inline compiler feedback
-- Performance optimizations
+- Rename symbol / find references
 
 ---
 

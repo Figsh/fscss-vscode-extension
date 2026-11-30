@@ -186,7 +186,7 @@ Project
 ## Example
 
 FSCSS
-```
+```css
 @define center(elem){`
   @use(elem){
     display:flex;
@@ -198,7 +198,7 @@ FSCSS
 @center(.box)
 ```
 Output CSS
-```
+```css
 .box{
   display:flex;
   justify-content:center;
